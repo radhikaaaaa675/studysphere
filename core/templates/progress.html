@@ -1,0 +1,3 @@
+{% for r in rows %}<div class="mb-3"><div class="d-flex justify-content-between"><span>{{ r.name }} <em class="tag {{ r.css }}">{{ r.level }}</em></span><b>{{ r.avg }}%</b></div>
+<div class="progress"><div class="progress-bar {{ r.css }}" style="width:{{ r.avg }}%"></div></div><small>{{ r.tip }}</small></div>
+{% empty %}<p>No marks yet. <a href="{% url 'marks' %}">Add exam marks</a></p>{% endfor %}

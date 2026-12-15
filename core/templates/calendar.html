@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="bar"><h1>{% if view == "day" %}{{ day|date:"l, d M" }}{% else %}This week{% endif %}</h1>
+<div><a class="pill" href="?view={{ view }}&date={{ prev|date:'Y-m-d' }}">‹</a>
+<a class="pill {% if view == 'day' %}on{% endif %}" href="?view=day&date={{ day|date:'Y-m-d' }}">Day</a>
+<a class="pill {% if view == 'week' %}on{% endif %}" href="?view=week&date={{ day|date:'Y-m-d' }}">Week</a>
+<a class="pill" href="?view={{ view }}&date={{ next|date:'Y-m-d' }}">›</a>
+<a class="pill" href="{% url 'planner' %}">＋ New session</a></div></div>
+<div class="panel cal"><div class="times">{% for h in hours %}<div>{{ h }}</div>{% endfor %}</div>
+{% for d, items in columns %}<div class="col-day"><header class="{% if d == today %}now{% endif %}">{{ d|date:"D d" }}</header>
+<div class="slots" style="height:{{ height }}px">{% for s in items %}<a class="event c{{ s.colour }}" style="top:{{ s.top }}px;height:{{ s.height }}px" href="{% url 'edit_session' s.pk %}">{% if s.completed %}✓ {% endif %}<b>{{ s.subject }}</b><br>{{ s.title }}</a>{% endfor %}</div></div>{% endfor %}
+</div>{% endblock %}

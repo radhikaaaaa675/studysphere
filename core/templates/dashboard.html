@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="banner"><h1>Welcome, {{ user.username }}</h1><p>{{ today|length }} session(s) planned for today.</p></div>
+<div class="grid">
+<section class="streak"><h2>🔥 Study streak</h2><strong>{{ streak.current }} days</strong><p>Longest: {{ streak.longest }} · Active days: {{ streak.total }}</p></section>
+<section class="panel"><h2>Pending sessions</h2>{% for s in pending %}<p><b>{{ s.title }}</b><br><small>{{ s.subject }}, {{ s.date|date:"d M" }} at {{ s.start_time|time:"H:i" }}</small></p>{% empty %}<p>Nothing pending. <a href="{% url 'planner' %}">Plan a session</a></p>{% endfor %}</section>
+<section class="panel"><h2>Subject progress</h2>{% include "progress.html" %}</section>
+</div>{% endblock %}

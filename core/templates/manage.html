@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>{% if kind == "session" %}Study planner{% elif kind == "mark" %}Exam marks{% else %}Subjects{% endif %}</h1>
+<div class="split"><form method="post" class="panel">{% csrf_token %}<h2>{% if editing %}Edit{% else %}Add{% endif %} {{ kind }}</h2>{{ form.as_p }}<button class="btn btn-primary">Save {{ kind }}</button></form>
+<div class="panel">{% for i in items %}<div class="row-item"><div>
+{% if kind == "subject" %}<b>{{ i.name }}</b>
+{% elif kind == "mark" %}<b>{{ i.subject }}: {{ i.exam_name }}</b><br><small>{{ i.obtained }}/{{ i.total }} ({{ i.percentage }}%) on {{ i.date|date:"d M Y" }}</small>
+{% else %}<b>{{ i.title }}</b><br><small>{{ i.subject }}, {{ i.date|date:"d M" }} {{ i.start_time|time:"H:i" }}, {{ i.duration }} min. {% if i.completed %}Completed{% else %}Pending{% endif %}</small>{% if i.notes %}<br><small>{{ i.notes }}</small>{% endif %}{% endif %}</div>
+<div class="actions">{% if kind == "session" and not i.completed and i.date <= today %}<form method="post" action="{% url 'complete' i.pk %}">{% csrf_token %}<button class="btn btn-success btn-sm">Complete</button></form>{% endif %}
+<a class="btn btn-light btn-sm" href="{% url 'edit_'|add:kind i.pk %}">Edit</a>
+<form method="post" action="{% url 'delete_'|add:kind i.pk %}" onsubmit="return confirm('Delete this {{ kind }}?')">{% csrf_token %}<button class="btn btn-light btn-sm text-danger">Delete</button></form></div></div>
+{% empty %}<p>Nothing here yet. Use the form to add your first {{ kind }}.</p>{% endfor %}</div></div>{% endblock %}
